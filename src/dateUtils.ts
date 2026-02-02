@@ -1,5 +1,6 @@
 import moment from "moment";
 import { DATE_UNIT_TYPES } from "./constants";
+import { isValid } from "date-fns";
 
 export function getCurrentYear() {
   return moment().year();
@@ -16,17 +17,30 @@ export function add(date, amount, type = DATE_UNIT_TYPES.DAYS) {
 }
 
 export function isWithinRange(date, from, to) {
+  if (!isValid(date) || !isValid(from) || !(isValid(to))){
+    throw new Error('Invalid date provided');
+  }
+
   if (moment(from).isAfter(to)) {
     throw new Error('Invalid range: from date must be before to date');
   }
+
   return moment(date).isBetween(from, to);
 }
 
 export function isDateBefore(date, compareDate) {
+  if(!isValid(date) || !isValid(compareDate)){
+    throw new Error('Invalid date provided');
+  }
+
   return moment(date).isBefore(compareDate);
 }
 
 export function isSameDay(date, compareDate) {
+  if(!isValid(date) || !isValid(compareDate)){
+    throw new Error('Invalid date provided');
+  }
+
   return moment(date).isSame(compareDate, 'day');
 }
 
@@ -44,6 +58,10 @@ export async function getHolidays(year) {
 }
 
 export async function isHoliday(date) {
+  if(!isValid(date)){
+    throw new Error('Invalid date provided');
+  }
+
   const holidays = await getHolidays(date.getFullYear());
   return holidays.some(holiday => isSameDay(date, holiday));
 }

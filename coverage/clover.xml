@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<coverage generated="1770059617399" clover="3.2.0">
+  <project timestamp="1770059617399" name="All files">
+    <metrics statements="31" coveredstatements="31" conditionals="28" coveredconditionals="28" methods="11" coveredmethods="11" elements="70" coveredelements="70" complexity="0" loc="31" ncloc="31" packages="1" files="2" classes="2"/>
+    <file name="constants.ts" path="/home/johannbesti/VIHU/Assignment-2/src/constants.ts">
+      <metrics statements="7" coveredstatements="7" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
+      <line num="1" count="1" type="cond" truecount="2" falsecount="0"/>
+      <line num="2" count="1" type="stmt"/>
+      <line num="3" count="1" type="stmt"/>
+      <line num="4" count="1" type="stmt"/>
+      <line num="5" count="1" type="stmt"/>
+      <line num="6" count="1" type="stmt"/>
+      <line num="7" count="1" type="stmt"/>
+    </file>
+    <file name="dateUtils.ts" path="/home/johannbesti/VIHU/Assignment-2/src/dateUtils.ts">
+      <metrics statements="24" coveredstatements="24" conditionals="26" coveredconditionals="26" methods="10" coveredmethods="10"/>
+      <line num="6" count="1" type="stmt"/>
+      <line num="10" count="3" type="cond" truecount="4" falsecount="0"/>
+      <line num="11" count="1" type="stmt"/>
+      <line num="13" count="2" type="cond" truecount="4" falsecount="0"/>
+      <line num="14" count="1" type="stmt"/>
+      <line num="16" count="1" type="stmt"/>
+      <line num="20" count="8" type="cond" truecount="5" falsecount="0"/>
+      <line num="21" count="3" type="stmt"/>
+      <line num="24" count="5" type="cond" truecount="2" falsecount="0"/>
+      <line num="25" count="1" type="stmt"/>
+      <line num="28" count="4" type="stmt"/>
+      <line num="32" count="6" type="cond" truecount="4" falsecount="0"/>
+      <line num="33" count="3" type="stmt"/>
+      <line num="36" count="3" type="stmt"/>
+      <line num="40" count="16" type="cond" truecount="4" falsecount="0"/>
+      <line num="41" count="3" type="stmt"/>
+      <line num="44" count="13" type="stmt"/>
+      <line num="49" count="6" type="stmt"/>
+      <line num="50" count="6" type="stmt"/>
+      <line num="51" count="6" type="stmt"/>
+      <line num="61" count="7" type="cond" truecount="2" falsecount="0"/>
+      <line num="62" count="3" type="stmt"/>
+      <line num="65" count="4" type="stmt"/>
+      <line num="66" count="9" type="stmt"/>
+    </file>
+  </project>
+</coverage>
