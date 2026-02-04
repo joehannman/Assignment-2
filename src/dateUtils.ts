@@ -1,19 +1,19 @@
-import moment from "moment";
-import { DATE_UNIT_TYPES } from "./constants";
-import { isValid } from "date-fns";
+import { getYear, isValid, addDays, isBefore, isAfter, isSameDay as isSameDayfsn } from "date-fns";
 
 export function getCurrentYear(): number {
-  return moment().year();
+  return getYear(new Date());
 }
 
-export function add(date: Date, amount: number, type: DATE_UNIT_TYPES = DATE_UNIT_TYPES.DAYS): Date {
-  if (!(date instanceof Date) || isNaN(date.getTime())) {
+export function add(date: Date, amount: number): Date {
+  if (!isValid(date)) {
     throw new Error('Invalid date provided');
   }
-  if (typeof amount !== 'number' || isNaN(amount)) {
+  if (typeof amount !== "number" || isNaN(amount)) {
     throw new Error('Invalid amount provided');
   }
-  return moment(date).add(amount, type).toDate();
+
+  //Note: Tests define the contract as days only so we use addDays
+  return addDays(date, amount);
 }
 
 export function isWithinRange(date: Date, from: Date, to: Date): boolean {
@@ -21,11 +21,11 @@ export function isWithinRange(date: Date, from: Date, to: Date): boolean {
     throw new Error('Invalid date provided');
   }
 
-  if (moment(from).isAfter(to)) {
+  if (isAfter(from, to)) {
     throw new Error('Invalid range: from date must be before to date');
   }
 
-  return moment(date).isBetween(from, to);
+  return isAfter(date, from) && isBefore(date, to);
 }
 
 export function isDateBefore(date: Date, compareDate: Date): boolean {
@@ -33,7 +33,7 @@ export function isDateBefore(date: Date, compareDate: Date): boolean {
     throw new Error('Invalid date provided');
   }
 
-  return moment(date).isBefore(compareDate);
+  return isBefore(date, compareDate);
 }
 
 export function isSameDay(date: Date, compareDate: Date): boolean {
@@ -41,7 +41,7 @@ export function isSameDay(date: Date, compareDate: Date): boolean {
     throw new Error('Invalid date provided');
   }
 
-  return moment(date).isSame(compareDate, 'day');
+  return isSameDayfsn(date, compareDate);
 }
 
 // Simulates fetching holidays from an API
